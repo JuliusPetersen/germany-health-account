@@ -12,6 +12,7 @@ INSURED_M = 2.72                      # PKV Rechenschaftsbericht 2026
 ALAN_ARR_M, ALAN_MEMBERS_M = 787, 1.059  # solvency report 2025
 ALAN_SIGNED_ARR_M = 880               # Q3 2026 letter
 TEST_SIZE = 10_000                    # own threshold
+CLAIM_LIMIT = 350                     # own threshold, euros a year per person who claims
 COURSE_REST_M = 245 / 0.8 * 0.2       # prevention report 2026: €245m, if the funds pay 80% of the price
 
 
@@ -48,6 +49,7 @@ def fee(amount):
     return f"€{amount * 0.08:.0f} to €{amount * 0.10:.0f}"
 
 
+LEFT = yearly("more") - USE_600 * CLAIM_LIMIT  # premium minus claims, per insured person
 ILL_LOW = billed("medicine", "physio")
 ILL_HIGH = ILL_LOW + billed("glasses", "osteopath")
 osteo = BILL["osteopath"]["lines"]
@@ -66,6 +68,9 @@ FACTS = {
     "ill_high": f"€{ILL_HIGH:.2f}",
     "ill_fee_low": fee(ILL_LOW),
     "ill_fee_high": fee(ILL_HIGH),
+    "left_person": f"€{LEFT:.0f}",
+    "left_test": f"€{TEST_SIZE * LEFT / 1e6:.1f}m",
+    "left_tenth": f"€{INSURED_M / 10 * LEFT:.0f}m",
     "test_fee": f"€{TEST_SIZE * CAT['pot_cents'] / 100 * 0.10 / 1e6:.1f}m",
     "lena_max": f"€{lena('max'):.0f}",
     "lena_more": f"€{lena('more'):.0f}",
