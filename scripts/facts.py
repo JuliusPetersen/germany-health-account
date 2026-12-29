@@ -69,6 +69,8 @@ FACTS = {
     "ill_fee_low": fee(ILL_LOW),
     "ill_fee_high": fee(ILL_HIGH),
     "left_person": f"€{LEFT:.0f}",
+    "left_person_70": f"€{yearly('more') - USE_SMALL * CLAIM_LIMIT:.0f}",
+    "test_fee_same": f"€{TEST_SIZE * USE_600 * CLAIM_LIMIT * 0.10 / 1e6:.1f}m",
     "left_test": f"€{TEST_SIZE * LEFT / 1e6:.1f}m",
     "left_tenth": f"€{INSURED_M / 10 * LEFT:.0f}m",
     "test_fee": f"€{TEST_SIZE * CAT['pot_cents'] / 100 * 0.10 / 1e6:.1f}m",
