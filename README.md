@@ -1,6 +1,6 @@
 # A year of German bills
 
-Runs seven German health bills through Alan's Canadian health spending account, a tax-free prevention account and three plans sold in Germany. It shows line by line what gets paid and which clause decides.
+Runs seven German health bills through a health spending account as Alan's public Canadian guide describes it, a tax-free prevention account and three plans sold in Germany. It shows line by line what gets paid and which clause decides.
 
 Page: https://germany-health-account.bot-pulse.workers.dev
 
@@ -8,10 +8,10 @@ I built it in December 2026 for an internship application to Alan. Research and 
 
 ## What it found
 
-- **Copied as it is, the account loses its tax advantage.** German tax law normally treats bills refunded by the employer as wages. A separate account for certified prevention would stay tax free, up to €600 a year.
-- **One tax rule might save it for illness bills.** Under the wage tax guideline R 3.11, employers can support sick staff with up to €600 a year tax free if staff representatives are involved. Whether a yearly pot counts is open. A tax office can answer that for free. The usual way to cover the rest is an insurance product, because a premium of up to €50 a month stays tax free.
+- **Copied as it is, the account would normally lose its tax advantage.** German tax law treats bills refunded by the employer as wages. A separate account for certified prevention would stay tax free, up to €600 a year.
+- **One tax rule might save it for illness bills.** Under the wage tax guideline R 3.11, employers can support sick staff with up to €600 a year tax free if staff representatives are involved. Whether a yearly pot counts is open. A tax office can answer that for free. On the made-up bills only €40.80 clearly fits, or €524.80 if glasses and osteopathy count, so the fees would be small. The usual way to cover the rest is an insurance product, because a premium of up to €50 a month stays tax free.
 - **Pots without caps look risky.** BarmeniaGothaer has pulled back from them. Continentale still sells a €600 pot without caps for €27.10 a month. If 60% of staff claim, which is my assumption, that brings in €542 for each of them. At 70% it is €465.
-- **I would not launch now.** At Continentale's price the capped pot brings in €256.80 per person a year, about a third of Alan's signed premiums per insured person. The page names four checks instead, starting with the tax answer.
+- **I would not launch now.** At Continentale's price the capped pot brings in €256.80 per person a year, about a third of Alan's signed premiums per insured person, which include life and disability cover. The page names four checks instead, starting with the tax answer.
 
 | Plan | Paid of €675.11 | Yearly premium |
 |---|---|---|

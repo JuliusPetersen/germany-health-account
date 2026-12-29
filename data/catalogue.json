@@ -33,7 +33,7 @@
   },
   "plans": [
     {
-      "id": "account", "name": "Canadian account", "price_cents": null, "price_label": "Claims plus a fee", "after": ", taxed as wages",
+      "id": "account", "name": "Canadian account", "price_cents": null, "price_label": "Claims plus a fee", "after": ", normally taxed as wages",
       "line": "The employer refunds each eligible bill until the pot is empty.",
       "rules": {
         "cleaning": {"clause": "ca_full"},

@@ -39,6 +39,17 @@ def lena(plan_id):
     return (CAT["pot_cents"] - left) / 100
 
 
+def billed(*categories):
+    return sum(l["amount"] for b in CAT["bills"] for l in b["lines"] if l["category"] in categories) / 100
+
+
+def fee(amount):
+    """Admin fee of 8 to 10%, the range Alan's Canadian guide calls common."""
+    return f"€{amount * 0.08:.0f} to €{amount * 0.10:.0f}"
+
+
+ILL_LOW = billed("medicine", "physio")
+ILL_HIGH = ILL_LOW + billed("glasses", "osteopath")
 osteo = BILL["osteopath"]["lines"]
 FACTS = {
     "price_more": f"€{PRICE['more'] / 100:.2f}",
@@ -51,7 +62,11 @@ FACTS = {
     "be_more_70": f"€{break_even('more', USE_SMALL):.0f}",
     "course_rest": f"€{COURSE_REST_M:.0f}m",
     "course_fee": f"€{COURSE_REST_M * 0.08:.0f}m to €{COURSE_REST_M * 0.10:.0f}m",
-    "illness_fee": f"€{CAT['pot_cents'] / 100 * 0.08:.0f} to €{CAT['pot_cents'] / 100 * 0.10:.0f}",
+    "ill_low": f"€{ILL_LOW:.2f}",
+    "ill_high": f"€{ILL_HIGH:.2f}",
+    "ill_fee_low": fee(ILL_LOW),
+    "ill_fee_high": fee(ILL_HIGH),
+    "test_fee": f"€{TEST_SIZE * CAT['pot_cents'] / 100 * 0.10 / 1e6:.1f}m",
     "lena_max": f"€{lena('max'):.0f}",
     "lena_more": f"€{lena('more'):.0f}",
     "osteo_billed": f"€{sum(l['amount'] for l in osteo) / 100:.0f}",
