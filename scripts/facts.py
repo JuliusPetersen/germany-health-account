@@ -12,6 +12,7 @@ INSURED_M = 2.72                      # PKV Rechenschaftsbericht 2026
 ALAN_ARR_M, ALAN_MEMBERS_M = 787, 1.059  # solvency report 2025
 ALAN_SIGNED_ARR_M = 880               # Q3 2026 letter
 TEST_SIZE = 10_000                    # own threshold
+COURSE_REST_M = 245 / 0.8 * 0.2       # prevention report 2026: €245m, if the funds pay 80% of the price
 
 
 def yearly(plan):
@@ -47,6 +48,9 @@ FACTS = {
     "be_max_54": f"€{break_even('max', USE_USUAL):.0f}",
     "be_max_70": f"€{break_even('max', USE_SMALL):.0f}",
     "be_more_54": f"€{break_even('more', USE_USUAL):.0f}",
+    "be_more_70": f"€{break_even('more', USE_SMALL):.0f}",
+    "course_rest": f"€{COURSE_REST_M:.0f}m",
+    "course_fee": f"€{COURSE_REST_M * 0.08:.0f}m to €{COURSE_REST_M * 0.10:.0f}m",
     "lena_max": f"€{lena('max'):.0f}",
     "lena_more": f"€{lena('more'):.0f}",
     "osteo_billed": f"€{sum(l['amount'] for l in osteo) / 100:.0f}",

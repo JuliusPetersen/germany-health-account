@@ -99,7 +99,7 @@
     document.querySelectorAll("[data-notice]").forEach(function (n) { n.hidden = n.getAttribute("data-notice") !== p.id; });
     plans.forEach(function (q) {
       var other = BillTest.runYear(q, handedIn, pot);
-      document.querySelector('[data-pays="' + q.id + '"]').textContent = "Pays " + whole(other.paid) + " of " + whole(other.billed);
+      document.querySelector('[data-pays="' + q.id + '"]').textContent = "Pays " + whole(other.paid) + " of " + whole(other.billed) + (q.after || "");
     });
 
     var text = year.billed === 0 ? "Lena hands in nothing. " : p.name + " pays " + euro(year.paid) + " of the " + euro(year.billed) + " Lena hands in. ";
