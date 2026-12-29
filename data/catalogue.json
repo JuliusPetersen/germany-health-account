@@ -119,7 +119,7 @@
         {"text": "Osteopathic treatment, shoulder", "de": "GebüH 35.2", "amount": 4000, "table_max": 2600, "table": "fee table for alternative practitioners", "category": "osteopath"},
         {"text": "Osteopathic treatment, collarbone", "de": "GebüH 35.4", "amount": 2500, "table_max": 1550, "table": "fee table for alternative practitioners", "category": "osteopath"}
       ],
-      "price_note": "The session price is made up. The maximum rates come from the fee table, which is still based on 1985."
+      "price_note": "The session price is made up. The maximum rates come from the fee table, which dates from 1985."
     },
     {
       "id": "whitening", "date": "2027-09-16", "label": "Whitening", "issuer": "Dental practice", "issuer_de": "Zahnarztpraxis", "paper": "white", "off_by_default": true,

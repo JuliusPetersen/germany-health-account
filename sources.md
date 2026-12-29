@@ -28,6 +28,7 @@ All read on 29 December 2026. P marks a primary source, S a secondary one. The d
 - P Physiotherapy prices from 1 Jan 2027: item 20501 EUR 30.47, co-pay EUR 3.05 a session plus EUR 15 per prescription. https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung/ambulante-leistungen/heilmittel/vertraege-125abs1/physiotherapie/20261125-physiotherapie-vertrag-125-anlage-2.pdf
 - S Medicine co-pay from 1 Jan 2027: 10%, at least EUR 7.50, at most EUR 15 (BGBl. 2026 I Nr. 228). tagesschau 26 Dec 2026, Haufe 30 Nov 2026.
 - P GebüH, state of Baden-Württemberg copy, 25 Jul 2024: no. 1 up to EUR 20.50, no. 35.2 up to EUR 26.00, no. 35.4 up to EUR 15.50. https://lbv.landbw.de/documents/d/guest/2_gebuhrenordnung-heilpraktiker-20240725
+- P GebüH copy published by Continentale, 2023: same maximum for no. 35.2 and 35.4, table from 1985 and not adjusted since. https://www.continentale.info/wp-content/uploads/2023/04/Gebuehrenverzeichnis-Heilpraktiker-GebueH.pdf
 
 ## Market and claims
 - P PKV Rechenschaftsbericht 2026, p. 39 and 40: 2.72m insured (plus 10.8%), 60,800 employers (plus 16.0%) at the end of 2025.
