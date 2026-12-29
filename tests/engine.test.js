@@ -11,11 +11,12 @@ var run = function (id, bills) { return BillTest.runYear(plan(id), bills || usua
 var paid = function (id, bills) { return run(id, bills).results.map(function (r) { return r.paid; }); };
 
 /* Worked out by hand from the conditions */
-check("max, bill by bill", paid("max"), [10136, 750, 38900, 3330, 6200]);
-check("more, glasses stop at 250", paid("more"), [10136, 750, 25000, 3330, 6200]);
-check("choose, tight caps", paid("choose"), [7500, 0, 20000, 0, 6200]);
-check("account, pot runs out at the osteopath", paid("account"), [10136, 750, 38900, 3330, 6884]);
-check("totals", ["account", "max", "more", "choose"].map(function (id) { return run(id).paid; }), [60000, 59316, 45416, 33700]);
+check("max, bill by bill", paid("max"), [10136, 750, 38900, 3330, 6200, 0]);
+check("more, glasses stop at 250", paid("more"), [10136, 750, 25000, 3330, 6200, 0]);
+check("choose, tight caps", paid("choose"), [7500, 0, 20000, 0, 6200, 0]);
+check("account, pot runs out at the osteopath", paid("account"), [10136, 750, 38900, 3330, 6884, 0]);
+check("prevention account, only the course", paid("prevention"), [0, 0, 0, 0, 0, 3600]);
+check("totals", ["account", "prevention", "max", "more", "choose"].map(function (id) { return run(id).paid; }), [60000, 3600, 59316, 45416, 33700]);
 
 /* Whitening shares the cap with cleaning, and the pot limits it further */
 var all = run("more", CATALOGUE.bills), white = all.results[5].lines[0];
@@ -27,7 +28,7 @@ check("sorted by date", paid("max", usual.slice().reverse()), paid("max"));
 
 /* Invariants over every plan and every selection of bills */
 CATALOGUE.plans.forEach(function (p) {
-  for (var mask = 0; mask < 64; mask++) {
+  for (var mask = 0; mask < 128; mask++) {
     var chosen = CATALOGUE.bills.filter(function (_, i) { return mask & (1 << i); });
     var year = BillTest.runYear(p, chosen, 60000), ok = year.paid <= 60000 && year.paid <= year.billed && year.paid + year.potLeft === 60000;
     year.results.forEach(function (r) { r.lines.forEach(function (l) {

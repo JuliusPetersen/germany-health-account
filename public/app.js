@@ -3,7 +3,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var plans = CATALOGUE.plans, bills = CATALOGUE.bills, pot = CATALOGUE.pot_cents;
-  var state = { plan: "more", open: "osteopath", out: {} };
+  var state = { plan: "account", open: "osteopath", out: {} };
   bills.forEach(function (b) { if (b.off_by_default) state.out[b.id] = true; });
 
   var euro = function (cents) { return "€" + (cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
@@ -16,13 +16,15 @@
     for (var i = 2; i < arguments.length; i++) if (arguments[i] !== null && arguments[i] !== undefined) node.append(arguments[i]);
     return node;
   }
+  /* Set through the style object, because the page's security policy blocks style attributes. */
+  function wide(node, share) { node.style.width = share * 100 + "%"; return node; }
   var plan = function () { return plans.find(function (p) { return p.id === state.plan; }); };
 
   function drawPlans() {
     plans.forEach(function (p) {
       var input = el("input", { type: "radio", name: "plan", value: p.id, checked: p.id === state.plan });
       input.addEventListener("change", function () { state.plan = p.id; draw(); });
-      $("plans").append(el("label", { "class": "plan" }, input, el("b", {}, p.name), el("span", {}, p.price_label), el("small", {}, p.line)));
+      $("plans").append(el("label", { "class": "plan" }, input, el("b", {}, p.name), el("span", {}, p.price_label), el("small", {}, p.line), el("span", { "class": "pays", "data-pays": p.id })));
     });
   }
 
@@ -68,7 +70,7 @@
     paper.className = "paper " + bill.paper;
     bill.lines.forEach(function (line, i) {
       var item = result && result.lines[i], share = item && item.billed ? item.paid / item.billed : 0;
-      var row = el("div", { "class": "row" }, el("span", { "class": "mark", style: "width:" + share * 100 + "%" }),
+      var row = el("div", { "class": "row" }, wide(el("span", { "class": "mark" }), share),
         el("span", {}, line.text, el("small", { lang: "de" }, line.de)), el("span", { "class": "num" }, euro(line.amount)));
       var res = el("div", { "class": "res" });
       if (item) {
@@ -94,14 +96,18 @@
     var p = plan(), handedIn = bills.filter(function (b) { return !state.out[b.id]; });
     var year = BillTest.runYear(p, handedIn, pot), byId = {};
     year.results.forEach(function (r) { byId[r.bill.id] = r; });
-    $("tax").hidden = p.id !== "account";
+    document.querySelectorAll("[data-notice]").forEach(function (n) { n.hidden = n.getAttribute("data-notice") !== p.id; });
+    plans.forEach(function (q) {
+      var other = BillTest.runYear(q, handedIn, pot);
+      document.querySelector('[data-pays="' + q.id + '"]').textContent = "Pays " + whole(other.paid) + " of " + whole(other.billed);
+    });
 
     var text = year.billed === 0 ? "Lena hands in nothing. " : p.name + " pays " + euro(year.paid) + " of the " + euro(year.billed) + " Lena hands in. ";
     text += year.potLeft === 0 ? "The pot is empty." : euro(year.potLeft) + " stays in the pot.";
     if (p.price_cents) text += " Her employer pays " + euro(p.price_cents * 12) + " in premiums for the year.";
     $("summary").textContent = text;
     $("bar").replaceChildren.apply($("bar"), year.results.filter(function (r) { return r.paid; }).map(function (r) {
-      return el("span", { style: "width:" + r.paid / pot * 100 + "%", "class": r.bill.id === state.open ? "open" : null, title: r.bill.label + ", " + euro(r.paid) });
+      return wide(el("span", { "class": r.bill.id === state.open ? "open" : null, title: r.bill.label + ", " + euro(r.paid) }), r.paid / pot);
     }));
 
     bills.forEach(function (b) {
@@ -118,8 +124,9 @@
   }
 
   /* Break-even chart */
-  var NS = "http://www.w3.org/2000/svg", box = { w: 560, h: 330, l: 46, r: 18, t: 34, b: 34 };
-  var series = [{ id: "max", color: "var(--pen)" }, { id: "more", color: "var(--pen-2)" }].map(function (s) {
+  var NS = "http://www.w3.org/2000/svg", narrow = window.matchMedia("(max-width: 40rem)");
+  var size = function () { return { w: narrow.matches ? 360 : 560, h: narrow.matches ? 300 : 330, l: 46, r: 18, t: 34, b: 34 }; }, box = size();
+  var series = [{ id: "max", color: "var(--line-max)" }, { id: "more", color: "var(--line-more)" }].map(function (s) {
     var p = plans.find(function (q) { return q.id === s.id; });
     return { id: s.id, color: s.color, name: p.name, price: p.price_cents };
   });
@@ -133,6 +140,7 @@
   }
 
   function drawChart() {
+    box = size();
     var share = Number($("share").value), chart = svg("svg", { viewBox: "0 0 " + box.w + " " + box.h, role: "img", "aria-labelledby": "chart-t" });
     chart.append(svg("rect", { x: box.l, y: Y(90000), width: box.w - box.l - box.r, height: Y(60000) - Y(90000), fill: "#eef2f4" }));
     [0, 20000, 40000, 60000].forEach(function (v) {
@@ -146,7 +154,7 @@
       var d = "";
       for (var v = 30; v <= 100; v += 1) { var c = BillTest.breakEven(s.price, v / 100); if (c <= 90000) d += (d ? "L" : "M") + X(v).toFixed(1) + " " + Y(c).toFixed(1); }
       chart.append(svg("path", { d: d, fill: "none", stroke: s.color, "stroke-width": 2.5 }));
-      chart.append(svg("text", { x: X(100), y: Y(BillTest.breakEven(s.price, 1)) + (s.id === "max" ? -14 : 22), "text-anchor": "end", "class": "strong" }, s.name));
+      chart.append(svg("text", { x: X(100), y: Y(BillTest.breakEven(s.price, 1)) + (s.id === "max" ? -24 : 22), "text-anchor": "end", "class": "strong" }, s.name));
     });
     series.forEach(function (s) {
       var c = BillTest.breakEven(s.price, share / 100);
@@ -156,7 +164,7 @@
     $("share-out").textContent = share + "%";
     var says = series.map(function (s) {
       var c = BillTest.breakEven(s.price, share / 100);
-      return c >= pot ? s.name + " can't lose money on claims in the first year." : s.name + " loses money once the average passes " + whole(c) + ".";
+      return s.name + " brings in " + whole(c) + " for each of them" + (c >= pot ? ", more than the whole pot." : ".");
     });
     $("chart-text").textContent = "When " + share + "% claim, " + says.join(" ");
     chart.addEventListener("pointermove", function (e) { follow(e, chart); });
@@ -182,4 +190,5 @@
 
   drawPlans(); drawStack(); draw(); $("tool").hidden = false;
   $("share").addEventListener("input", drawChart); drawChart(); drawTable();
+  narrow.addEventListener("change", drawChart);
 })();

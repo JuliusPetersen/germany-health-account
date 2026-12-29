@@ -1,14 +1,19 @@
 {
   "pot_cents": 60000,
   "documents": {
-    "conditions": {"title": "Continentale, tariff conditions, form 1370, 1 Nov 2025", "file": "continentale_1370"},
+    "conditions": {"title": "Continentale, plan conditions, form 1370, 1 Nov 2025", "file": "continentale_1370"},
     "prices": {"title": "Continentale, employer brochure 2715, Feb 2026, p. 7", "url": "https://www.continentale.de/documents/39054/14337350/continentale-bkv-concept-prospekt-arbeitgeberinfo-2715.pdf/fe4e6411-5de0-ec30-f5de-cb0f5843f341"},
-    "alan_ca": {"title": "Alan Canada, health spending account guide, 8 Dec 2026", "url": "https://alan.com/en-ca/blog/a/health-spending-account-canada", "file": "alan_hsa"}
+    "alan_ca": {"title": "Alan Canada, health spending account guide, 8 Dec 2026", "url": "https://alan.com/en-ca/blog/a/health-spending-account-canada", "file": "alan_hsa"},
+    "law": {"title": "German income tax act, § 3 No. 34", "url": "https://www.gesetze-im-internet.de/estg/__3.html", "file": "estg3"},
+    "guidance": {"title": "Finance ministry guidance on § 3 No. 34, 20 Apr 2021", "url": "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/P/Praevention/Umsetzungshilfe.pdf", "file": "umsetzungshilfe"}
   },
   "clauses": {
     "ca_full": {"doc": "alan_ca", "quote": "You reimburse the claim in full, up to the employee's balance."},
     "ca_wellness": {"doc": "alan_ca", "quote": "Examples include gym memberships, vitamins and teeth whitening."},
     "ca_therapist": {"doc": "alan_ca", "quote": "which therapists count depends on where they practise"},
+    "law_course": {"doc": "law", "quote": "zusätzlich zum ohnehin geschuldeten Arbeitslohn erbrachte Leistungen des Arbeitgebers zur Verhinderung und Verminderung von Krankheitsrisiken und zur Förderung der Gesundheit in Betrieben, die hinsichtlich Qualität, Zweckbindung, Zielgerichtetheit und Zertifizierung den Anforderungen der §§ 20 und 20b des Fünften Buches Sozialgesetzbuch genügen, soweit sie 600 Euro im Kalenderjahr nicht übersteigen", "en": "Tax free are benefits the employer pays on top of the salary to prevent health risks and promote health at work, if they meet the quality and certification rules of the public health funds, up to €600 per calendar year."},
+    "law_refund": {"doc": "guidance", "page": 3, "quote": "Sofern der Arbeitnehmer selbst in finanzielle Vorleistung getreten ist, kann er bei seinem Arbeitgeber unter Vorlage der Teilnahmebescheinigung eine Arbeitgeberförderung beantragen.", "en": "An employee who has paid first can hand in the certificate of attendance and ask the employer for the money."},
+    "plus_course": {"doc": "conditions", "page": 16, "quote": "Erstattet werden die Kosten für Präventionskurse zur Gesunderhaltung und Gesundheitsförderung bis zu 100 %.", "en": "The add-on called Plus refunds prevention courses up to 100%."},
     "rx": {"doc": "conditions", "page": 4, "quote": "Arznei-, Verband-, Heil- und Hilfsmittel müssen von den in Abs. 2 genannten Leistungserbringern verordnet, Arzneimittel außerdem aus der Apotheke bezogen werden.", "en": "Medicines, dressings, therapies and aids must be prescribed by the providers named in paragraph 2, and medicines must also come from a pharmacy."},
     "max_clean": {"doc": "conditions", "page": 9, "quote": "Erstattet werden die Kosten für zahnprophylaktische Leistungen / PZR, Fissurenversiegelung und zahnaufhellende Maßnahmen bis zu 100 %.", "en": "Costs of preventive dental care and professional cleaning, fissure sealing and whitening are refunded up to 100%."},
     "max_white": {"doc": "conditions", "page": 9, "quote": "Kosten für zahnaufhellende Maßnahmen (z. B. Bleaching) sind erstattungsfähig, wenn sie in einer zahnärztlichen Praxis stattfinden und zahnärztlich begleitet und überwacht werden.", "en": "Whitening is covered if it takes place in a dental practice and a dentist supervises it."},
@@ -29,15 +34,30 @@
   "plans": [
     {
       "id": "account", "name": "Canadian account", "price_cents": null, "price_label": "Claims plus a fee",
-      "line": "The employer refunds each bill until the pot is empty.",
+      "line": "The employer refunds each eligible bill until the pot is empty.",
       "rules": {
         "cleaning": {"clause": "ca_full"},
-        "whitening": {"pays": false, "why": "Alan's guide lists whitening as a wellness item.", "clause": "ca_wellness"},
+        "whitening": {"pays": false, "why": "Alan's guide says whitening does not qualify.", "clause": "ca_wellness"},
         "medicine": {"clause": "ca_full"},
-        "medicine_no_rx": {"pays": false, "why": "Alan's guide lists vitamins as a wellness item.", "clause": "ca_wellness"},
+        "medicine_no_rx": {"pays": false, "why": "Alan's guide says vitamins do not qualify.", "clause": "ca_wellness"},
         "glasses": {"clause": "ca_full"},
         "physio": {"clause": "ca_full"},
-        "osteopath": {"clause": "ca_therapist", "note": "I assume the therapist counts. In Canada that depends on the province."}
+        "osteopath": {"clause": "ca_therapist", "note": "I assume the therapist counts. In Canada that depends on the province."},
+        "course": {"pays": false, "why": "I count the course as a wellness item, like a gym membership. Alan's guide does not name it.", "clause": "ca_wellness"}
+      }
+    },
+    {
+      "id": "prevention", "name": "Prevention account", "price_cents": null, "price_label": "Claims plus a fee",
+      "line": "Certified prevention courses only. No insurance needed.",
+      "rules": {
+        "cleaning": {"pays": false, "why": "The tax rule covers certified prevention only.", "clause": "law_course"},
+        "whitening": {"pays": false, "why": "The tax rule covers certified prevention only.", "clause": "law_course"},
+        "medicine": {"pays": false, "why": "The tax rule covers certified prevention only.", "clause": "law_course"},
+        "medicine_no_rx": {"pays": false, "why": "The tax rule covers certified prevention only.", "clause": "law_course"},
+        "glasses": {"pays": false, "why": "The tax rule covers certified prevention only.", "clause": "law_course"},
+        "physio": {"pays": false, "why": "This is treatment. The tax rule covers certified prevention only.", "clause": "law_course"},
+        "osteopath": {"pays": false, "why": "This is treatment. The tax rule covers certified prevention only.", "clause": "law_course"},
+        "course": {"clause": "law_refund"}
       }
     },
     {
@@ -45,12 +65,13 @@
       "line": "No caps inside the pot.",
       "rules": {
         "cleaning": {"table": true, "clause": "max_clean"},
-        "whitening": {"clause": "max_white", "note": "The dental fee list has no item for whitening. I count the agreed price as payable, an insurer may not."},
+        "whitening": {"clause": "max_white", "note": "The dental fee table has no item for whitening. I count the agreed price as payable. An insurer may not."},
         "medicine": {"clause": "max_rx"},
         "medicine_no_rx": {"pays": false, "why": "No prescription, no refund.", "clause": "rx"},
         "glasses": {"clause": "max_glasses"},
         "physio": {"clause": "max_physio"},
-        "osteopath": {"table": true, "clause": "max_osteo"}
+        "osteopath": {"table": true, "clause": "max_osteo"},
+        "course": {"pays": false, "why": "Courses are only in the add-on called Plus.", "clause": "plus_course"}
       }
     },
     {
@@ -59,26 +80,28 @@
       "caps": {"teeth": {"cents": 25000, "label": "€250 a year for cleaning and whitening together"}, "glasses": {"cents": 25000, "label": "€250 a year for glasses"}},
       "rules": {
         "cleaning": {"table": true, "cap": "teeth", "clause": "more_clean"},
-        "whitening": {"cap": "teeth", "clause": "more_clean", "note": "The dental fee list has no item for whitening. I count the agreed price as payable, an insurer may not."},
+        "whitening": {"cap": "teeth", "clause": "more_clean", "note": "The dental fee table has no item for whitening. I count the agreed price as payable. An insurer may not."},
         "medicine": {"clause": "more_rx"},
         "medicine_no_rx": {"pays": false, "why": "No prescription, no refund.", "clause": "rx"},
         "glasses": {"cap": "glasses", "clause": "more_glasses"},
         "physio": {"clause": "more_physio"},
-        "osteopath": {"table": true, "clause": "more_osteo"}
+        "osteopath": {"table": true, "clause": "more_osteo"},
+        "course": {"pays": false, "why": "Courses are only in the add-on called Plus.", "clause": "plus_course"}
       }
     },
     {
       "id": "choose", "name": "Choose", "price_cents": 1690, "price_label": "€16.90 a month",
-      "line": "Tighter caps, no co-pays, no whitening.",
+      "line": "Tighter caps. Co-pays and whitening are not refunded.",
       "caps": {"teeth": {"cents": 7500, "label": "€75 a year for cleaning"}, "glasses": {"cents": 20000, "label": "€200 for glasses in two calendar years"}},
       "rules": {
         "cleaning": {"table": true, "cap": "teeth", "clause": "choose_clean"},
-        "whitening": {"pays": false, "why": "The tariff covers cleaning only.", "clause": "choose_clean"},
-        "medicine": {"pays": false, "why": "The tariff covers medicines only from an alternative practitioner.", "clause": "choose_rx"},
+        "whitening": {"pays": false, "why": "The plan covers cleaning only.", "clause": "choose_clean"},
+        "medicine": {"pays": false, "why": "The plan covers medicines only if an alternative practitioner prescribes them.", "clause": "choose_rx"},
         "medicine_no_rx": {"pays": false, "why": "No prescription, no refund.", "clause": "rx"},
         "glasses": {"cap": "glasses", "clause": "choose_glasses"},
-        "physio": {"pays": false, "why": "Physiotherapy is not in this tariff.", "clause": null},
-        "osteopath": {"table": true, "clause": "choose_osteo"}
+        "physio": {"pays": false, "why": "Physiotherapy is not in this plan.", "clause": null},
+        "osteopath": {"table": true, "clause": "choose_osteo"},
+        "course": {"pays": false, "why": "Courses are only in the add-on called Plus.", "clause": "plus_course"}
       }
     }
   ],
@@ -110,7 +133,7 @@
         {"text": "Co-pay, 10% of six sessions", "de": "6 x KG, Zuzahlung je 3,05", "amount": 1830, "category": "physio"},
         {"text": "Prescription fee", "de": "Verordnungsblattgebühr", "amount": 1500, "category": "physio"}
       ],
-      "price_note": "The public fund pays €30.47 a session. The patient pays 10% plus a prescription fee, which rises from €10 to €15 on 1 January 2027."
+      "price_note": "A session costs €30.47 on the public price list. The patient pays 10% of that plus a prescription fee, which rises from €10 to €15 on 1 January 2027."
     },
     {
       "id": "osteopath", "date": "2027-07-08", "label": "Osteopath", "issuer": "Alternative practitioner", "issuer_de": "Heilpraktiker", "paper": "white",
@@ -125,6 +148,11 @@
       "id": "whitening", "date": "2027-09-16", "label": "Whitening", "issuer": "Dental practice", "issuer_de": "Zahnarztpraxis", "paper": "white", "off_by_default": true,
       "lines": [{"text": "Whitening at the practice", "de": "Bleaching, Preis nach Vereinbarung", "amount": 26000, "category": "whitening"}],
       "price_note": "The dentist agrees this price with the patient. It is made up."
+    },
+    {
+      "id": "course", "date": "2027-11-18", "label": "Back course", "issuer": "Course provider", "issuer_de": "Kursanbieter", "paper": "pink",
+      "lines": [{"text": "Back course, her share after the public fund", "de": "Rückenkurs, zertifiziert nach § 20 SGB V, Eigenanteil", "amount": 3600, "category": "course"}],
+      "price_note": "The course costs €180, which is made up. The public fund TK refunds 80% of a certified course, up to €150. The bill shows the rest."
     }
   ]
 }

@@ -7,7 +7,7 @@ CAT = json.loads((ROOT / "data" / "catalogue.json").read_text(encoding="utf-8"))
 PRICE = {p["id"]: p["price_cents"] for p in CAT["plans"]}
 BILL = {b["id"]: b for b in CAT["bills"]}
 
-USE_AVERAGE, USE_SMALL = 0.54, 0.70   # Funk via Versicherungsbote, 11 Dec 2025
+USE_USUAL, USE_SMALL = 0.54, 0.70   # Funk via Versicherungsbote, 11 Dec 2025
 INSURED_M = 2.72                      # PKV Rechenschaftsbericht 2026
 ALAN_ARR_M, ALAN_MEMBERS_M = 787, 1.059  # solvency report 2025
 ALAN_SIGNED_ARR_M = 880               # Q3 2026 letter
@@ -22,14 +22,33 @@ def break_even(plan, share):
     return yearly(plan) / share
 
 
+def lena(plan_id):
+    """What a plan pays for Lena's year without whitening. A second, separate calculation next to engine.js."""
+    plan = next(p for p in CAT["plans"] if p["id"] == plan_id)
+    caps, left = {k: c["cents"] for k, c in plan.get("caps", {}).items()}, CAT["pot_cents"]
+    for bill in sorted((b for b in CAT["bills"] if not b.get("off_by_default")), key=lambda b: b["date"]):
+        for line in bill["lines"]:
+            rule = plan["rules"][line["category"]]
+            if rule.get("pays") is False:
+                continue
+            pay = min(line["amount"], left, line.get("table_max", left) if rule.get("table") else left, caps.get(rule.get("cap"), left))
+            left -= pay
+            if rule.get("cap"):
+                caps[rule["cap"]] -= pay
+    return (CAT["pot_cents"] - left) / 100
+
+
 osteo = BILL["osteopath"]["lines"]
 FACTS = {
     "price_more": f"€{PRICE['more'] / 100:.2f}",
     "price_max": f"€{PRICE['max'] / 100:.2f}",
     "year_max": f"€{yearly('max'):.2f}",
     "year_more": f"€{yearly('more'):.2f}",
-    "be_max_54": f"€{break_even('max', USE_AVERAGE):.0f}",
+    "be_max_54": f"€{break_even('max', USE_USUAL):.0f}",
     "be_max_70": f"€{break_even('max', USE_SMALL):.0f}",
+    "be_more_54": f"€{break_even('more', USE_USUAL):.0f}",
+    "lena_max": f"€{lena('max'):.0f}",
+    "lena_more": f"€{lena('more'):.0f}",
     "osteo_billed": f"€{sum(l['amount'] for l in osteo) / 100:.0f}",
     "osteo_paid": f"€{sum(min(l['amount'], l['table_max']) for l in osteo) / 100:.0f}",
     "alan_member": f"€{ALAN_ARR_M / ALAN_MEMBERS_M:.0f}",

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Alan's Canadian health account and a year of German bills</title>
-<meta name="description" content="A first test for a new country. One year of German health bills runs through Alan's Canadian health spending account and three German tariffs.">
+<meta name="description" content="A first test for a new country. One year of German health bills runs through Alan's Canadian health spending account and three plans sold in Germany.">
 <meta name="author" content="Julius Petersen">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Would Alan's Canadian health account survive a year of German bills?">
-<meta property="og:description" content="Click through six German health bills and see what each plan pays, which clause decides, and what that means for entering Germany.">
+<meta property="og:description" content="Click through seven German health bills and see what each plan pays, which clause decides, and what that means for entering Germany.">
 <meta property="og:url" content="https://germany-health-account.bot-pulse.workers.dev/">
 <meta property="og:image" content="https://germany-health-account.bot-pulse.workers.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,25 +23,26 @@
 <header class="wrap top">
 <h1>Would Alan's Canadian health account survive a year of German bills?</h1>
 <div class="lead">
-<p>In January 2027 Alan starts a health spending account in Canada. Employees get a yearly pot and their employer refunds their bills. I ran a year of German bills through it, and through three tariffs a German insurer sells today.</p>
+<p>In January 2027 Alan starts a health spending account in Canada. Employees get a yearly pot and their employer refunds their bills. Alan's founding deck from 2016 planned Germany for 2020, so I tried the account there. I made up a year of German bills for one employee and ran them through the account and through three plans a German insurer sells today.</p>
 <ul class="answer">
-<li><strong>The account can't be copied.</strong> German tax law treats refunded bills as wages. The pot has to be insurance, so Alan would carry the claims.</li>
-<li><strong>Most of the rules are already there.</strong> Four of the five checks these bills need also appear in Alan's French product.</li>
-<li><strong>I would not open Germany for this pot alone.</strong> It brings in about a third of what Alan earns per member today.</li>
+<li><strong>Copied as it is, the account only works for prevention.</strong> German tax law treats refunded bills as wages. Certified prevention courses are an exception, up to €600 a year.</li>
+<li><strong>The rest has to be insurance to stay tax free.</strong> Pots without caps look risky there. BarmeniaGothaer has already pulled back from them.</li>
+<li><strong>I would not launch in Germany now.</strong> The insured pot brings in about a third of Alan's revenue per member. I would spend two weeks on three checks first.</li>
 </ul>
 </div>
-<p class="byline">By <a href="https://www.linkedin.com/in/julius-petersen-is" rel="noopener">Julius Petersen</a>, December 2026. Independent work for a job application. Not commissioned or endorsed by Alan or any insurer named here.</p>
+<p class="byline">By <a href="https://www.linkedin.com/in/julius-petersen-is" rel="noopener">Julius Petersen</a>, December 2026. Research and code were done with Claude Code. Independent work for a job application. Not commissioned or endorsed by Alan or any insurer named here.</p>
 </header>
 
 <main>
 <section class="desk" id="bills" aria-labelledby="bills-h">
 <div class="wrap">
 <h2 id="bills-h">Lena's year</h2>
-<p class="intro">Lena is 34, works in Cologne and has public health insurance. Her company gives her a €600 pot. She is made up, and so are her bills. The fee tables, co-pays, tariff prices and clauses are real. Pick a plan and open a bill. The yellow marker shows how much of each line gets paid.</p>
+<p class="intro">Lena is 34, works in Cologne and has public health insurance. Her company gives her a €600 pot. She is made up, and so are her bills. The fee tables, co-pays, plan prices and clauses are real. Pick a plan and open a bill. The yellow marker shows how much of each line gets paid.</p>
 <noscript><p class="notice">The bills need JavaScript. The findings below work without it.</p></noscript>
 <div id="tool" hidden>
 <fieldset class="plans"><legend>Plan</legend><div id="plans"></div></fieldset>
-<p class="notice" id="tax" hidden>In Germany every one of these refunds would be taxed like salary. <a href="https://www.gesetze-im-internet.de/estg/__8.html" rel="noopener">§ 8 of the income tax act</a> counts the later reimbursement of costs as income in money. An insurance premium of up to €50 a month stays tax free.</p>
+<p class="notice" data-notice="account" hidden>In Germany these refunds would be taxed like salary. Under <a href="https://www.gesetze-im-internet.de/estg/__8.html" rel="noopener">§ 8 of the income tax act</a>, refunded costs count as cash income. An insurance premium of up to €50 a month stays tax free.</p>
+<p class="notice ok" data-notice="prevention" hidden>This works without insurance. Under <a href="https://www.gesetze-im-internet.de/estg/__3.html" rel="noopener">§ 3 No. 34 of the income tax act</a>, an employer can refund certified prevention courses tax free, up to €600 a year and on top of the salary. Lena pays first and hands in her certificate.</p>
 <div class="pot">
 <p id="summary" aria-live="polite"></p>
 <div class="bar" id="bar" aria-hidden="true"></div>
@@ -58,33 +59,15 @@
 </div>
 </section>
 
-<section class="wrap" aria-labelledby="checks-h">
-<h2 id="checks-h">Four of five checks exist in Alan's French product</h2>
-<p>Alan's Canadian guide says a claim is refunded in full up to the balance. Lena's bills need five more checks. I looked for each of them in one of Alan's French help pages, <a href="https://alan.com/fr-fr/assurance-sante/remboursements-sante/a/remboursement-lunettes-lentilles" rel="noopener">the one on glasses</a>.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Table of checks">
-<table class="checks">
-<thead><tr><th scope="col">Check</th><th scope="col">On Lena's bills</th><th scope="col">On Alan's French page</th></tr></thead>
-<tbody>
-<tr><th scope="row">The public fund pays first</th><td data-label="Lena's bills">Pharmacy and physiotherapy only show the co-pay that is left.</td><td data-label="Alan's French page" lang="fr">« La Sécurité sociale : elle rembourse d'abord une partie des frais »</td></tr>
-<tr><th scope="row">A fee table sets the maximum</th><td data-label="Lena's bills">The osteopath charges <span data-fact="osteo_billed">€95</span>. The table allows <span data-fact="osteo_paid">€62</span>.</td><td data-label="Alan's French page" lang="fr">« la mutuelle rembourse un multiple de la base de remboursement »</td></tr>
-<tr><th scope="row">Glasses count over two calendar years</th><td data-label="Lena's bills">Choose pays up to €200 in two years.</td><td data-label="Alan's French page" lang="fr">« être remboursé tous les 2 ans si vous avez plus de 16 ans »</td></tr>
-<tr><th scope="row">No refund without a prescription</th><td data-label="Lena's bills">Vitamin D is refused, the prescribed medicine is paid.</td><td data-label="Alan's French page" lang="fr">« L'ordonnance est indispensable pour bénéficier du remboursement »</td></tr>
-<tr><th scope="row">Two benefits share one cap</th><td data-label="Lena's bills">In Choose More, cleaning and whitening share €250.</td><td data-label="Alan's French page">Not mentioned there</td></tr>
-</tbody>
-</table>
-</div>
-<p>What Alan would have to add are the German fee tables for dentists, doctors and alternative practitioners, and a way to read German bills line by line. An Alan <a href="https://jobs.ashbyhq.com/alan" rel="noopener">job ad</a> from December 2026 says France is moving to the shared insurance stack now. If these four checks move with it, Germany mostly needs new tables. That is a guess from outside.</p>
-</section>
-
 <section class="wrap" aria-labelledby="price-h">
-<h2 id="price-h">Without caps, the price is only safe while almost half the staff claim nothing</h2>
+<h2 id="price-h">BarmeniaGothaer has pulled back from pots without caps</h2>
 <div class="two">
 <div>
-<p>Continentale sells the €600 pot for <span data-fact="price_more">€21.40</span> a month with caps on glasses and teeth, and for <span data-fact="price_max">€27.10</span> without them. That is <span data-fact="year_max">€325.20</span> a year. If 54% of staff claim, the premium covers <span data-fact="be_max_54">€602</span> for each of them. The pot is €600, so in the first year the insurer can't lose money on claims.</p>
-<p>54% is the top of the range that Funk, a German broker, found in 170 companies. In companies with fewer than 50 staff it saw more than 70% in some cases. Then the premium covers only <span data-fact="be_max_70">€465</span> each. Alan's Canadian plans start at three people, so small firms matter.</p>
+<p>Continentale sells the €600 pot with caps on glasses and teeth for <span data-fact="price_more">€21.40</span> a month (Choose More). Without caps it costs <span data-fact="price_max">€27.10</span> (Choose Max). The employer pays for everyone, whether they claim or not. If 54 of 100 people claim, the <span data-fact="year_max">€325.20</span> a year for Choose Max brings in <span data-fact="be_max_54">€602</span> for each of them. That is just above the full pot.</p>
+<p>Funk, a German broker, looked at 170 companies and found that 51 to 54% of staff claim. In some companies with fewer than 50 staff it was more than 70%. At 70% Choose Max brings in only <span data-fact="be_max_70">€465</span> for each person who claims. Alan's Canadian plans start at three people, so small companies would be part of the market.</p>
 </div>
 <figure class="chart">
-<figcaption id="chart-t">Average payout per person who claims at which a year of premiums is used up, before running costs</figcaption>
+<figcaption id="chart-t">Premiums of one year for each person who claims, before running costs</figcaption>
 <div id="chart"></div>
 <label class="slider" for="share">Share of staff who claim at least once a year <output id="share-out" for="share">54%</output></label>
 <input type="range" id="share" min="30" max="100" value="54" step="1">
@@ -92,74 +75,94 @@
 <details><summary>Show the numbers</summary><div class="scroll" id="chart-table"></div></details>
 </figure>
 </div>
-<p>Two insurers have already pulled back from pots without caps. Barmenia took its version off the market in 2025 and pointed to lasting high use of the benefits that customers can steer themselves. Gothaer raised its pots without caps by up to 70.2% on 1 January 2026 and closed them to new customers. Continentale still sells one. The industry matters too. From 1 January 2027 Allianz charges 30% more for firms in real estate, finance and insurance, and law, tax and audit.</p>
+<p>Funk also reports that some pots without caps paid out more than 100% of their premiums, and advises caps on glasses and dental cleaning. Barmenia took its pot without caps off the market in 2025. Gothaer, now in the same group, raised its version by up to 70.2% on 1 January 2026 and closed it to new customers. Continentale still sells one.</p>
+<p>The chart can't show whether these premiums are enough. That depends on what people who claim cost on average, and I found no public number for it. Lena costs <span data-fact="lena_max">€593</span> without caps and <span data-fact="lena_more">€454</span> with them.</p>
+</section>
+
+<section class="wrap" aria-labelledby="checks-h">
+<h2 id="checks-h">Alan's French help page already describes similar rules</h2>
+<p>Alan's Canadian guide says a claim is refunded in full up to the balance, and that some items need a prescription. The German plans check more than that. Four of their rules have a close relative on Alan's French help page <a href="https://alan.com/fr-fr/assurance-sante/remboursements-sante/a/remboursement-lunettes-lentilles" rel="noopener">about glasses</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table of rules">
+<table class="checks">
+<thead><tr><th scope="col">Rule</th><th scope="col">On Lena's bills</th><th scope="col">On Alan's French page</th></tr></thead>
+<tbody>
+<tr><th scope="row">The public fund pays first</th><td data-label="Lena's bills">Pharmacy, physiotherapy and the back course only show what is left for her.</td><td data-label="Alan's French page" lang="fr">« La Sécurité sociale : elle rembourse d'abord une partie des frais »</td></tr>
+<tr><th scope="row">A fee table decides the amount</th><td data-label="Lena's bills">The osteopath charges <span data-fact="osteo_billed">€95</span>. The table allows <span data-fact="osteo_paid">€62</span>.</td><td data-label="Alan's French page" lang="fr">« la mutuelle rembourse un multiple de la base de remboursement »</td></tr>
+<tr><th scope="row">Glasses count over two calendar years</th><td data-label="Lena's bills">Choose pays up to €200 in two years.</td><td data-label="Alan's French page" lang="fr">« être remboursé tous les 2 ans si vous avez plus de 16 ans »</td></tr>
+<tr><th scope="row">No refund without a prescription</th><td data-label="Lena's bills">Vitamin D bought without a prescription is refused.</td><td data-label="Alan's French page" lang="fr">« L'ordonnance est indispensable pour bénéficier du remboursement »</td></tr>
+</tbody>
+</table>
+</div>
+<p>They are not identical. The French table gives a base amount that the plan multiplies. The German one sets a maximum for each line of the bill.</p>
+<p>Alan would have to add the German fee tables for dentists, doctors and alternative practitioners, and a way to read German bills line by line. An Alan <a href="https://jobs.ashbyhq.com/alan/88c0bbe1-ec12-4d7b-97f1-cff384e4208f" rel="noopener">job ad</a> from September 2026 says the shared insurance stack runs in Spain and is coming to France. If these rules move with it, part of the German work is already done. That is a guess from outside. It leaves out contracts, the regulator, support in German and sales.</p>
 </section>
 
 <section class="wrap" aria-labelledby="advice-h">
-<h2 id="advice-h">What I would do</h2>
-<p class="big">I would test the capped pot with the German staff of companies Alan already insures. Until that test works, I would leave Germany off the list of next countries.</p>
+<h2 id="advice-h">Three checks before any launch in Germany</h2>
+<p class="big">I would not launch in Germany now. I would spend two weeks on three checks and stop as soon as one fails.</p>
+<ol class="steps">
+<li><b>Enough people.</b> Count the German staff of companies Alan already insures. Pass at 10,000 people. Even if all of them got the capped pot, it would bring in only <span data-fact="test_revenue">€2.6m</span> a year.</li>
+<li><b>Real bills.</b> Ask ten people insured in Germany for one bill each, with their consent and with names and diagnoses blacked out. Run the bills through Alan's coverage model. Pass if eight of them need new tables but no new type of rule.</li>
+<li><b>The price.</b> Ask a reinsurer what people who claim cost on average in a pot with caps. At 54% use, Choose More brings in <span data-fact="be_more_54">€476</span> for each of them. Pass if the average is below €400, so that something is left for running costs.</li>
+</ol>
+<p>The pass marks are my own. If all three pass, I would offer the capped pot to those companies first.</p>
+<p>A prevention account could start earlier, because it needs no insurance. I expect it to stay small. All public health funds together counted 2.2 million course places in 2025, and companies such as <a href="https://machtfit.de/wissen/steuerfreie-gesundheitsfoerderung" rel="noopener">machtfit</a> already handle these refunds for German employers.</p>
 <div class="two even">
 <div>
-<h3>Against a launch</h3>
+<h3>Against Germany</h3>
 <ul>
-<li>The pot brings <span data-fact="year_more">€256.80</span> per person and year. An average Alan member brings about <span data-fact="alan_member">€743</span>.</li>
-<li>If Alan insured one in ten of the 2.72 million people who have company health cover in Germany today, that would be about <span data-fact="tenth_revenue">€70m</span> a year, or <span data-fact="tenth_share">8%</span> of its signed revenue.</li>
+<li>The capped pot brings in <span data-fact="year_more">€256.80</span> per person a year. An average Alan member brings in about <span data-fact="alan_member">€743</span>.</li>
+<li>At the end of 2025, 2.72 million people in Germany had company health cover. If Alan insured one in ten, which is my assumption, that would bring in about <span data-fact="tenth_revenue">€70m</span> a year. That is <span data-fact="tenth_share">8%</span> of its signed revenue.</li>
 <li>Brokers bring 70% of this business at BarmeniaGothaer. In Canada Alan sells without them.</li>
-<li>Allianz is a partner in France, where it covers social security staff together with Alan. In Germany it would be a rival. It says it won 36% of the growth there in 2025.</li>
+<li>Allianz says it won 36% of the market's growth in 2025.</li>
 </ul>
 </div>
 <div>
-<h3>For a test</h3>
+<h3>For Germany</h3>
 <ul>
 <li>The number of people with this cover grew by 10.8% in 2025, the number of employers by 16.0%.</li>
 <li>Patients pay more themselves from 1 January 2027. The minimum co-pay for a medicine rises from €5 to €7.50, the prescription fee for physiotherapy from €10 to €15.</li>
-<li>Alan could sell from France under its French licence. It already does this in Belgium and Spain. The French insurer AXA Health Insurance registered for Germany in December 2025.</li>
+<li>Alan could sell from France under its French licence, as it does in Belgium and Spain. The French insurer AXA Health Insurance registered for Germany in December 2025.</li>
 </ul>
 </div>
 </div>
-<h3>The first two weeks</h3>
-<ol class="steps">
-<li>Count the German staff of current customers. Below 10,000 people I would stop, because even full take-up brings only <span data-fact="test_revenue">€2.6m</span> a year. The threshold is my own.</li>
-<li>Collect ten real bills from people insured in Germany and run them through the coverage model. Write down every check it can't express.</li>
-<li>Ask a reinsurer for the average payout per person who claims. I found no public number, and it decides the price.</li>
-</ol>
-<p>One thing would change my mind quickly. The €50 a month that stays tax free is shared with other benefits such as gift cards. If health cover got its own allowance, employers could buy bigger pots.</p>
-<p>I would start any new country this way. Ten real bills show what the product is missing before anyone writes a market study.</p>
+<p>One change in the law would make me look again. The €50 a month that stays tax free is shared with other benefits such as gift cards. If health cover got its own allowance, as prevention courses already have, employers could buy bigger pots.</p>
 </section>
 
 <section class="wrap notes" aria-labelledby="notes-h">
-<h2 id="notes-h">Notes</h2>
+<h2 id="notes-h">Limits, method and sources</h2>
 <div class="two even">
 <div>
 <h3>Not validated yet</h3>
 <ul>
 <li>Nobody at Alan, an insurer or a broker has reviewed this page.</li>
 <li>Lena is one invented person. Her bills show which rules matter. They say nothing about average claims.</li>
-<li>The three tariffs come from one insurer. Barmenia's conditions for 2027 also have the first four checks, with different caps.</li>
-<li>Choose Max also has an extra pot after accidents, which may explain part of the higher price. In all three tariffs the pot grows by 10% after a year without claims, up to 50%. My calculation leaves both out.</li>
-<li>I read the tax rule myself and I am not a tax adviser. There are narrow exceptions, for example support for single employees who fall ill.</li>
+<li>The three plans come from one insurer. Barmenia's plan for 2027 also has fee tables, a prescription rule and a shared cap, with other amounts.</li>
+<li>Choose Max also adds €600 after a work accident with a hospital stay, which may explain part of the higher price. In all three plans the pot grows by 10% for each year without claims, up to 50%. My calculation leaves both out.</li>
+<li>I am not a tax adviser. There are other narrow exceptions, for example support for single employees who fall ill.</li>
 <li>The Canadian account follows Alan's public guide. The product may differ in detail.</li>
 </ul>
 </div>
 <div>
 <h3>What exists already</h3>
-<p>Broker sites compare German tariffs for employers. INSEAD has a <a href="https://publishing.insead.edu/case/alan-scaling-a-european-healthtech-venture" rel="noopener">teaching case</a> on Alan's expansion from 2022. In about 40 searches on 29 December 2026 I found nothing that runs the same bills through a foreign product and German tariffs.</p>
-<h3>How it works</h3>
-<p>The tariff rules sit in one file with the German clause behind each of them. A small script takes the bills in date order and checks whether the line is covered, then the fee table, the cap and the money left in the pot. Tests compare every quoted clause with the original document and every number in the text with the calculation.</p>
+<p>Broker sites compare German plans for employers, and several providers handle tax-free prevention budgets. INSEAD has a <a href="https://publishing.insead.edu/case/alan-scaling-a-european-healthtech-venture" rel="noopener">teaching case</a> on Alan's expansion in Europe. I found nothing that runs the same bills through a foreign product and German plans.</p>
+<h3>How the page decides each line</h3>
+<p>The plan rules and the clauses behind them sit in one file. A small script takes the bills in date order and checks whether the line is covered, then the fee table, the cap and the money left in the pot. Tests compare every quoted clause with the original document and every calculated number in the text with the calculation.</p>
 </div>
 </div>
 <h3>Sources</h3>
 <ul class="sources">
-<li>Alan. <a href="https://alan.com/en-ca/blog/a/health-spending-account-canada" rel="noopener">Health spending account guide</a>, 8 Dec 2026. <a href="https://alan.com/en-ca/blog/a/best-group-benefits-providers-canada" rel="noopener">Start in January 2027</a>, 30 Nov 2026. <a href="https://alan.com/en/blog/discover-alan/a/alan-2026-q3-letter-to-shareholders" rel="noopener">Shareholder letter Q3 2026</a>, about €880m signed revenue a year. Solvency report 2025, €787m from 1,059,000 people.</li>
-<li>Tariffs. Continentale <a href="https://www.continentale.de/documents/39054/14337350/continentale-bkv-concept-prospekt-arbeitgeberinfo-2715.pdf/fe4e6411-5de0-ec30-f5de-cb0f5843f341" rel="noopener">employer brochure</a>, Feb 2026, p. 7, and tariff conditions 1370, Nov 2025, p. 4 to 15. Barmenia <a href="https://media.barmenia.de/media/global_media/dokumente/content_dokumente/subwebs_1/barmenia_firmenloesungen/bkv_1/budget_loesungen/K542701_Budget_Premium_600_final.pdf" rel="noopener">Budget Premium 600</a>, Jan 2027.</li>
+<li>Alan. <a href="https://alan.com/en-ca/blog/a/health-spending-account-canada" rel="noopener">Health spending account guide</a>, 8 Dec 2026. <a href="https://alan.com/en-ca/blog/a/best-group-benefits-providers-canada" rel="noopener">Start in January 2027</a>, 30 Nov 2026. <a href="https://alan.com/en/blog/discover-alan/a/alan-2026-q3-letter-to-shareholders" rel="noopener">Shareholder letter Q3 2026</a>, about €880m signed revenue a year. Solvency report 2025, €787m from 1,059,000 people. <a href="https://www.gdiy.fr/wp-content/uploads/2020/07/alan-insurance-presentation-document-201601-shared.pdf" rel="noopener">Founding deck</a>, January 2016, shared by the founder in 2020.</li>
+<li>Plans. Continentale <a href="https://www.continentale.de/documents/39054/14337350/continentale-bkv-concept-prospekt-arbeitgeberinfo-2715.pdf/fe4e6411-5de0-ec30-f5de-cb0f5843f341" rel="noopener">employer brochure</a>, Feb 2026, p. 7, and plan conditions 1370, Nov 2025, p. 4 to 16. Barmenia <a href="https://media.barmenia.de/media/global_media/dokumente/content_dokumente/subwebs_1/barmenia_firmenloesungen/bkv_1/budget_loesungen/K542701_Budget_Premium_600_final.pdf" rel="noopener">Budget Premium 600</a>, Jan 2027.</li>
+<li>Prevention. <a href="https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/P/Praevention/Umsetzungshilfe.pdf" rel="noopener">Finance ministry guidance</a> on § 3 No. 34, 20 Apr 2021. <a href="https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/praevention/gesundheitskurse/erstattungshoehe-gesundheitskurse-2004196" rel="noopener">What TK pays per course</a>. <a href="https://www.gkv-spitzenverband.de/presse/2026/news-id-2816.html" rel="noopener">Prevention report 2026</a>, 26 Nov 2026.</li>
 <li>Bills. <a href="https://www.gesetze-im-internet.de/goz_1987/" rel="noopener">Dental fee table GOZ</a>, item 1040. <a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung/ambulante-leistungen/heilmittel/vertraege-125abs1/physiotherapie/20261125-physiotherapie-vertrag-125-anlage-2.pdf" rel="noopener">Physiotherapy prices 2027</a>. Fee table for alternative practitioners in the copies of <a href="https://lbv.landbw.de/documents/d/guest/2_gebuhrenordnung-heilpraktiker-20240725" rel="noopener">Baden-Württemberg</a>, July 2024, and <a href="https://www.continentale.info/wp-content/uploads/2023/04/Gebuehrenverzeichnis-Heilpraktiker-GebueH.pdf" rel="noopener">Continentale</a>, 2023.</li>
-<li>Use and claims. <a href="https://www.versicherungsbote.de/id/4947395/bKV-Reporting-Budgettarife-Beitragserhoehungen-Sublimits-und-neue-Anforderungen-an-Arbeitgeber/" rel="noopener">Funk study in Versicherungsbote</a>, 11 Dec 2025. Barmenia in procontra, 10 July 2025. Gothaer in transparent-beraten.de, 19 Dec 2026. Allianz partner information, 6 July 2026.</li>
+<li>Use and claims. <a href="https://www.versicherungsbote.de/id/4947395/bKV-Reporting-Budgettarife-Beitragserhoehungen-Sublimits-und-neue-Anforderungen-an-Arbeitgeber/" rel="noopener">Funk study in Versicherungsbote</a>, 11 Dec 2025, and Funk press release, 9 Dec 2025. Barmenia in procontra, 10 July 2025. Gothaer in transparent-beraten.de, 19 Dec 2026.</li>
 <li>Market and licence. PKV annual report 2026, p. 39 and 40. <a href="https://www.allianz.de/presse/mitteilungen/starkes-bkv-wachstum-jeder-dritte-neukunde-waehlt-die-allianz" rel="noopener">Allianz press release</a>, 2026. Broker shares in pluginsurance, Aug 2025. <a href="https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Bekanntmachungen/04_Anmeldung_Dienstleistungsverkehr_DE/2025_12_15_axa_health_insurance_va.html" rel="noopener">BaFin notice on AXA Health Insurance</a>, 15 Dec 2025. <a href="https://acpr.banque-france.fr/fr/fiche-detaillee/alan-insurance" rel="noopener">ACPR register entry of Alan Insurance</a>.</li>
 </ul>
 </section>
 </main>
 <footer class="wrap foot">
-<p>Julius Petersen, MSc student in Impact Entrepreneurship and Innovation at Nova SBE. <a href="https://www.linkedin.com/in/julius-petersen-is" rel="noopener">LinkedIn</a></p>
+<p>Julius Petersen, MSc student in Impact Entrepreneurship and Innovation at Nova SBE. <a href="https://www.linkedin.com/in/julius-petersen-is" rel="noopener">Message me on LinkedIn</a></p>
 </footer>
 <script src="catalogue.js"></script>
 <script src="engine.js"></script>
