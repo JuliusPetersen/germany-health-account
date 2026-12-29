@@ -23,11 +23,11 @@
 <header class="wrap top">
 <h1>Would Alan's Canadian health account survive a year of German bills?</h1>
 <div class="lead">
-<p>In January 2027 Alan starts a health spending account in Canada. Employees get a yearly pot and their employer refunds their bills. In December Alan's CEO <a href="https://www.franceinfo.fr/replay-radio/l-interview-eco/l-intelligence-artificielle-c-est-la-cle-pour-ameliorer-le-service-affirme-le-cofondateur-du-neo-assureur-alan_8290889.html" rel="noopener">said</a> it plans two new countries a year on average. Germany is my own pick. I made up a year of bills for one employee and ran them through the account and through three plans a German insurer sells today.</p>
+<p>At the end of 2026 Alan's Canadian site announced a health spending account for 2027. Employees get a yearly pot and their employer refunds their bills. In December Alan's CEO <a href="https://www.franceinfo.fr/replay-radio/l-interview-eco/l-intelligence-artificielle-c-est-la-cle-pour-ameliorer-le-service-affirme-le-cofondateur-du-neo-assureur-alan_8290889.html" rel="noopener">said</a> it plans two new countries a year on average over the next years. Germany is my own pick. I made up a year of bills for one employee and ran them through the account and through three plans a German insurer sells today.</p>
 <ul class="answer">
-<li><strong>Copied as it is, the account loses its tax advantage.</strong> German tax law treats refunded bills as wages. A separate account for certified prevention would stay tax free, up to €600 a year.</li>
-<li><strong>To keep other bills tax free, Alan would need an insurance product.</strong> Pots without caps look risky, and BarmeniaGothaer has already pulled back from them.</li>
-<li><strong>I would not launch in Germany now.</strong> The pot is small, and whether it makes money depends on a number I could not find. I would spend two weeks on three checks first.</li>
+<li><strong>Copied as it is, the account loses its tax advantage.</strong> German tax law normally treats refunded bills as wages. A separate account for certified prevention would stay tax free, up to €600 a year.</li>
+<li><strong>One tax rule might save it for illness bills, without insurance.</strong> Employers can support sick staff with up to €600 a year tax free if staff representatives are involved. Whether a yearly pot counts is open. A tax office can answer that for free. The usual way to cover the rest is insurance.</li>
+<li><strong>I would not launch in Germany now.</strong> I would get the tax answer first. An insured pot is small, and whether it makes money depends on a number I could not find.</li>
 </ul>
 </div>
 <p class="byline">By <a href="https://www.linkedin.com/in/julius-petersen-is" rel="noopener">Julius Petersen</a>, December 2026. Research and code were done with Claude Code. Independent work for a job application. Not commissioned or endorsed by Alan or any insurer named here.</p>
@@ -41,8 +41,8 @@
 <noscript><p class="notice">The bills need JavaScript. The findings below work without it.</p></noscript>
 <div id="tool" hidden>
 <fieldset class="plans"><legend>Plan</legend><div id="plans"></div></fieldset>
-<p class="notice" data-notice="account" hidden>In Germany these refunds would be taxed like salary. Under <a href="https://www.gesetze-im-internet.de/estg/__8.html" rel="noopener">§ 8 of the income tax act</a>, refunded costs count as cash income. An insurance premium of up to €50 a month stays tax free.</p>
-<p class="notice ok" data-notice="prevention" hidden>This works without insurance. Under <a href="https://www.gesetze-im-internet.de/estg/__3.html" rel="noopener">§ 3 No. 34 of the income tax act</a>, an employer can refund certified prevention courses tax free, up to €600 a year and on top of the salary. Lena pays first and hands in her certificate.</p>
+<p class="notice" data-notice="account" hidden>In Germany these refunds would normally be taxed like salary. Under <a href="https://www.gesetze-im-internet.de/estg/__8.html" rel="noopener">§ 8 of the income tax act</a>, refunded costs count as cash income. An insurance premium of up to €50 a month stays tax free. For illness bills there may be <a href="#tax-h">another way</a>.</p>
+<p class="notice ok" data-notice="prevention" hidden>This works without insurance. Under <a href="https://www.gesetze-im-internet.de/estg/__3.html" rel="noopener">§ 3 No. 34 of the income tax act</a>, an employer can refund certified prevention courses tax free, up to €600 a year and on top of the salary. Lena pays first, then hands in proof that she took part and paid.</p>
 <div class="pot">
 <p id="summary" aria-live="polite"></p>
 <div class="bar" id="bar" aria-hidden="true"></div>
@@ -59,18 +59,25 @@
 </div>
 </section>
 
+<section class="wrap" aria-labelledby="tax-h">
+<h2 id="tax-h">One tax rule might save the account for illness bills</h2>
+<p>The German <a href="https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/II-Einkommen-2-24b/2-Steuerfreie-Einnahmen-3-3c/Paragraf-3/r-3-11.html" rel="noopener">wage tax guideline R 3.11</a> lets a private employer support staff in cases of illness with up to €600 a year, tax free. From five employees on, staff representatives must be involved, for example by agreeing to fixed rules. The tax publisher Haufe gives a refund for <a href="https://www.haufe.de/id/beitrag/beihilfen-des-arbeitgebers-432-steuerfreier-ersatz-der-selbstbeteiligung-bei-privater-krankenversicherung-HI12204600.html" rel="noopener">dentures</a> as an example and says that up to €600 nobody has to check whether the employee is in need.</p>
+<p>A yearly pot is a stretch, because the rule speaks of support for individual employees. One employer tried something similar with grants for health costs of up to €600 a year. In 2012 the <a href="https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE201210280" rel="noopener">Federal Fiscal Court</a> confirmed that they were taxable. The employer had not shown that it met the conditions on staff representatives, and it had cut salaries in return for the grants. So a pot would have to come on top of the salary. The court did not decide whether a pot that meets every condition would be tax free.</p>
+<p>An employer can ask its tax office before it starts. The <a href="https://lsth.bundesfinanzministerium.de/lsth/2026/B-Anhaenge/Anhang-03a/inhalt.html" rel="noopener">answer is free</a> and binds that office on wage tax, but only for this employer. On Lena's bills I would expect the co-pays for medicine and physiotherapy to count as illness, and cleaning and whitening not to. If Alan charged the 8 to 10% admin fee that its Canadian guide calls common, a full pot would bring in <span data-fact="illness_fee">€48 to €60</span> per person a year.</p>
+</section>
+
 <section class="wrap" aria-labelledby="price-h">
 <h2 id="price-h">BarmeniaGothaer has pulled back from pots without caps</h2>
 <div class="two">
 <div>
-<p>Continentale sells the €600 pot with caps on glasses and teeth for <span data-fact="price_more">€21.40</span> a month (Choose More). Without caps it costs <span data-fact="price_max">€27.10</span> (Choose Max). The employer pays for everyone, whether they claim or not. If 54 of 100 people claim, the <span data-fact="year_max">€325.20</span> a year for Choose Max brings in <span data-fact="be_max_54">€602</span> for each of them. That is just above the full pot.</p>
-<p>Funk, a German broker, looked at 170 companies and found that 51 to 54% of staff claim. In some companies with fewer than 50 staff it was more than 70%. At 70% Choose Max brings in only <span data-fact="be_max_70">€465</span> for each person who claims. Alan's Canadian plans start at three people, so small companies would be part of the market.</p>
+<p>Continentale sells the €600 pot with caps on glasses, dental cleaning and whitening for <span data-fact="price_more">€21.40</span> a month (Choose More). Without caps it costs <span data-fact="price_max">€27.10</span> (Choose Max). The employer pays for everyone, whether they claim or not. If 60 of 100 people claim, the <span data-fact="year_max">€325.20</span> a year for Choose Max brings in <span data-fact="be_max_60">€542</span> for each of them. That is less than the full pot.</p>
+<p>Funk, a German broker, looked at 170 companies and found that 51 to 54% of staff claim. That is the range over all pot sizes. It says clearly more people claim when the pot is €600 but gives no number, so the 60% is my assumption. In some companies with fewer than 50 staff it was more than 70%. At 70% Choose Max brings in only <span data-fact="be_max_70">€465</span> for each person who claims. Alan's Canadian plans start at three people. Continentale sells its plans only from ten.</p>
 </div>
 <figure class="chart">
 <figcaption id="chart-t">Premiums of one year for each person who claims, before running costs</figcaption>
 <div id="chart"></div>
-<label class="slider" for="share">Share of staff who claim at least once a year <output id="share-out" for="share">54%</output></label>
-<input type="range" id="share" min="30" max="100" value="54" step="1">
+<label class="slider" for="share">Share of staff who claim at least once a year <output id="share-out" for="share">60%</output></label>
+<input type="range" id="share" min="30" max="100" value="60" step="1">
 <p id="chart-text" aria-live="polite"></p>
 <details><summary>Show the numbers</summary><div class="scroll" id="chart-table"></div></details>
 </figure>
@@ -94,24 +101,25 @@
 </table>
 </div>
 <p>They are not identical. The French table gives a base amount that the plan multiplies. The German one sets a maximum for each line of the bill.</p>
-<p>Alan would have to add the German fee tables for dentists, doctors and alternative practitioners, and a way to read German bills line by line. An Alan <a href="https://jobs.ashbyhq.com/alan/88c0bbe1-ec12-4d7b-97f1-cff384e4208f" rel="noopener">job ad</a> from September 2026 says the shared insurance stack runs in Spain and is coming to France. If these rules move with it, part of the German work is already done. This leaves out contracts, the regulator, support in German and sales.</p>
+<p>Alan would have to add the German fee tables for dentists, doctors and alternative practitioners, and a way to read German bills line by line. An Alan <a href="https://jobs.ashbyhq.com/alan/88c0bbe1-ec12-4d7b-97f1-cff384e4208f" rel="noopener">job ad</a> from September 2026 says the shared insurance stack runs in Spain and is coming to France. The shareholder letter for the third quarter says one coverage model is already in use in three countries. If the French rules are in it, part of the German work is already done. This leaves out contracts, the regulator, support in German and sales.</p>
 </section>
 
 <section class="wrap" aria-labelledby="advice-h">
-<h2 id="advice-h">Three checks before any launch in Germany</h2>
-<p class="big">I would not launch in Germany now. I would spend two weeks on three checks and stop as soon as one fails.</p>
+<h2 id="advice-h">Four checks before any launch in Germany</h2>
+<p class="big">I would not launch in Germany now. I would run four checks, starting with the free one.</p>
 <ol class="steps">
+<li><b>The tax answer.</b> Ask one company with German staff to put the question to its tax office. The answer counts only for that company, but it shows whether the idea can work. If it is yes, Alan could offer its own account for illness bills and prevention without insurance, and the fourth check falls away. If it is no, Alan needs an insurance product and all the others count.</li>
 <li><b>Enough people.</b> Count the German staff of companies Alan already insures. Stop below 10,000 people. Even if all of them got the capped pot, it would bring in less than <span data-fact="test_revenue">€2.6m</span> a year.</li>
 <li><b>Real bills.</b> Ask ten people insured in Germany for one bill each, with their consent and with names blacked out. Run the bills through Alan's coverage model. Stop if fewer than eight fit rules Alan already has, once the German fee tables are added.</li>
-<li><b>The price.</b> Ask a reinsurer what people who claim cost on average in a pot with caps. At 54% use, Choose More brings in <span data-fact="be_more_54">€476</span> for each of them. Stop if the average is above €400, because running costs come on top. At 70% use it is only <span data-fact="be_more_70">€367</span>, so I would leave out companies with fewer than 50 staff at first.</li>
+<li><b>The price.</b> Ask a reinsurer what people who claim cost on average in a pot with caps. At 60% use, Choose More brings in <span data-fact="be_more_60">€428</span> for each of them. Stop if the average is above €350, because running costs come on top. At 70% use it is only <span data-fact="be_more_70">€367</span>, so I would leave out companies with fewer than 50 staff at first.</li>
 </ol>
-<p>The limits are my own. Lena would cost <span data-fact="lena_more">€454</span> with caps, so a workforce like her would fail the third check. If all three checks pass, I would offer the capped pot to those companies first.</p>
+<p>I would stop as soon as check two, three or four fails. I plan two weeks for those. How long a tax office takes, I do not know. The limits are my own. Lena would cost <span data-fact="lena_more">€454</span> with caps, so a workforce like her would fail the fourth check. If the checks pass, I would start with companies Alan already insures.</p>
 <p>A prevention account could start earlier, because it needs no insurance. For courses alone the market is small. The public funds paid €245m for 2.2 million course places in 2025. If that is 80% of the price, members paid about <span data-fact="course_rest">€61m</span> themselves. At the 8 to 10% admin fee that Alan's Canadian guide calls common, all of it would bring in <span data-fact="course_fee">€5m to €6m</span> a year. Companies such as <a href="https://machtfit.de/wissen/steuerfreie-gesundheitsfoerderung" rel="noopener">machtfit</a> already do this. The same tax rule also covers company programmes on stress, exercise and nutrition. That fits Alan better, and I have not sized it.</p>
 <div class="two even">
 <div>
 <h3>Against Germany</h3>
 <ul>
-<li>At Continentale's price the capped pot brings in <span data-fact="year_more">€256.80</span> per person a year. An average Alan member brings in about <span data-fact="alan_member">€743</span>.</li>
+<li>At Continentale's price the capped pot brings in <span data-fact="year_more">€256.80</span> per person a year. Alan has about <span data-fact="alan_member">€743</span> in signed yearly premiums per insured person, including some life and disability cover.</li>
 <li>At the end of 2025, 2.72 million people in Germany had company health cover. If Alan insured one in ten, which is my assumption, that would bring in about <span data-fact="tenth_revenue">€70m</span> a year. That is <span data-fact="tenth_share">8%</span> of its signed revenue.</li>
 <li>Brokers bring 70% of this business at BarmeniaGothaer. In Canada Alan sells without them.</li>
 <li>Allianz says it won 36% of the market's growth in 2025.</li>
@@ -122,7 +130,7 @@
 <ul>
 <li>The number of people with this cover grew by 10.8% in 2025, the number of employers by 16.0%.</li>
 <li>Patients pay more themselves from 1 January 2027. The minimum co-pay for a medicine rises from €5 to €7.50, the prescription fee for physiotherapy from €10 to €15.</li>
-<li>Alan could sell from France under its French licence, as it does in Belgium and Spain. The French insurer AXA Health Insurance registered for Germany in December 2025.</li>
+<li>Alan could sell from France under its French licence once the French regulator has been notified, as it does in Belgium and Spain. The French insurer AXA Health Insurance registered for Germany in December 2025.</li>
 </ul>
 </div>
 </div>
@@ -139,21 +147,22 @@
 <li>Lena is one invented person. Her bills show which rules matter. They say nothing about average claims.</li>
 <li>The three plans come from one insurer.</li>
 <li>Choose Max also adds €600 after a work accident with a hospital stay, which may explain part of the higher price. In all three plans the pot grows by 10% for each year without claims, up to 50%. My calculation leaves both out.</li>
-<li>I am not a tax adviser. There are other narrow exceptions, for example support for single employees who fall ill.</li>
-<li>The Canadian account follows Alan's public guide. The product may differ in detail.</li>
+<li>I am not a tax adviser. I read the law, the guideline and the 2012 ruling. Which bills count as illness is my own reading.</li>
+<li>The Canadian account follows Alan's public guide. The product may differ in detail. Alan's site first named January 2027 as the start. That line was gone when I checked again on 29 December.</li>
 </ul>
 </div>
 <div>
 <h3>What exists already</h3>
-<p>Broker sites compare German plans for employers, and several providers handle tax-free prevention budgets. INSEAD has a <a href="https://publishing.insead.edu/case/alan-scaling-a-european-healthtech-venture" rel="noopener">teaching case</a> on Alan's expansion in Europe. I found nothing that runs the same bills through a foreign product and German plans.</p>
+<p>Broker sites compare German plans for employers, and several providers handle tax-free prevention budgets. INSEAD has a <a href="https://publishing.insead.edu/case/alan-scaling-a-european-healthtech-venture" rel="noopener">teaching case</a> on Alan's expansion in Europe. I found nothing that runs the same bills through a foreign product and German plans, and in a short search no provider that advertises a pot under the illness rule.</p>
 <h3>How the page decides each line</h3>
 <p>The plan rules and the clauses behind them sit in one file. A small script takes the bills in date order and checks whether the line is covered, then the fee table, the cap and the money left in the pot. Tests compare every quoted clause with the original document and every calculated number in the text with the calculation. The <a href="https://github.com/JuliusPetersen/germany-health-account" rel="noopener">code and data</a> are on GitHub.</p>
 </div>
 </div>
 <h3>Sources</h3>
 <ul class="sources">
-<li>Alan. <a href="https://alan.com/en-ca/blog/a/health-spending-account-canada" rel="noopener">Health spending account guide</a>, 8 Dec 2026. <a href="https://alan.com/en-ca/blog/a/best-group-benefits-providers-canada" rel="noopener">Start in January 2027</a>, 30 Nov 2026. <a href="https://alan.com/en/blog/discover-alan/a/alan-2026-q3-letter-to-shareholders" rel="noopener">Shareholder letter Q3 2026</a>, about €880m signed revenue a year. Solvency report 2025, €787m from 1,059,000 people.</li>
+<li>Alan. <a href="https://alan.com/en-ca/blog/a/health-spending-account-canada" rel="noopener">Health spending account guide</a>, 8 Dec 2026. <a href="https://alan.com/en-ca/blog/a/best-group-benefits-providers-canada" rel="noopener">Provider comparison with the announcement</a>, 30 Nov 2026, changed on 15 Dec. <a href="https://alan.com/en/blog/discover-alan/a/alan-2026-q3-letter-to-shareholders" rel="noopener">Shareholder letter Q3 2026</a>, about €880m signed revenue a year. Solvency report 2025, €787m signed yearly premiums for health, life and disability cover, 1,059,000 people.</li>
 <li>Plans. Continentale <a href="https://www.continentale.de/documents/39054/14337350/continentale-bkv-concept-prospekt-arbeitgeberinfo-2715.pdf/fe4e6411-5de0-ec30-f5de-cb0f5843f341" rel="noopener">employer brochure</a>, Feb 2026, p. 7, and plan conditions 1370, Nov 2025, p. 4 to 16.</li>
+<li>Tax. Income tax act <a href="https://www.gesetze-im-internet.de/estg/__8.html" rel="noopener">§ 8</a> and <a href="https://www.gesetze-im-internet.de/estg/__3.html" rel="noopener">§ 3</a>, wage tax guideline R 3.11 and ministry letter on tax answers in the 2026 handbook, Federal Fiscal Court VI R 54/11 of 19 Sep 2012, Haufe, 28 Oct 2026.</li>
 <li>Prevention. <a href="https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/P/Praevention/Umsetzungshilfe.pdf" rel="noopener">Finance ministry guidance</a> on § 3 No. 34, 20 Apr 2021. <a href="https://www.tk.de/techniker/versicherung/tk-leistungen/weitere-leistungen/praevention/gesundheitskurse/erstattungshoehe-gesundheitskurse-2004196" rel="noopener">What TK pays per course</a>. <a href="https://www.gkv-spitzenverband.de/presse/2026/news-id-2816.html" rel="noopener">Prevention report 2026</a>, 26 Nov 2026.</li>
 <li>Bills. <a href="https://www.gesetze-im-internet.de/goz_1987/" rel="noopener">Dental fee table GOZ</a>, item 1040. <a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung/ambulante-leistungen/heilmittel/vertraege-125abs1/physiotherapie/20261125-physiotherapie-vertrag-125-anlage-2.pdf" rel="noopener">Physiotherapy prices 2027</a>. Fee table for alternative practitioners in the copies of <a href="https://lbv.landbw.de/documents/d/guest/2_gebuhrenordnung-heilpraktiker-20240725" rel="noopener">Baden-Württemberg</a>, July 2024, and <a href="https://www.continentale.info/wp-content/uploads/2023/04/Gebuehrenverzeichnis-Heilpraktiker-GebueH.pdf" rel="noopener">Continentale</a>, 2023.</li>
 <li>Use and claims. <a href="https://www.versicherungsbote.de/id/4947395/bKV-Reporting-Budgettarife-Beitragserhoehungen-Sublimits-und-neue-Anforderungen-an-Arbeitgeber/" rel="noopener">Funk study in Versicherungsbote</a>, 11 Dec 2025, and Funk press release, 9 Dec 2025. Barmenia in procontra, 10 July 2025. Gothaer in transparent-beraten.de, 19 Dec 2026.</li>

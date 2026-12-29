@@ -8,10 +8,10 @@ I built it in December 2026 for an internship application to Alan. Research and 
 
 ## What it found
 
-- **Copied as it is, the account loses its tax advantage.** German tax law treats bills refunded by the employer as wages. A separate account for certified prevention would stay tax free, up to €600 a year.
-- **To keep other bills tax free, Alan would need an insurance product.** An insurance premium of up to €50 a month stays tax free.
-- **Pots without caps look risky.** BarmeniaGothaer has pulled back from them. Continentale still sells a €600 pot without caps for €27.10 a month. If 54% of staff claim, that brings in €602 for each of them. At 70% it is €465.
-- **I would not launch now.** At Continentale's price the capped pot brings in €256.80 per person a year, about a third of Alan's revenue per member. The page names three checks instead, each with a limit.
+- **Copied as it is, the account loses its tax advantage.** German tax law normally treats bills refunded by the employer as wages. A separate account for certified prevention would stay tax free, up to €600 a year.
+- **One tax rule might save it for illness bills.** Under the wage tax guideline R 3.11, employers can support sick staff with up to €600 a year tax free if staff representatives are involved. Whether a yearly pot counts is open. A tax office can answer that for free. The usual way to cover the rest is an insurance product, because a premium of up to €50 a month stays tax free.
+- **Pots without caps look risky.** BarmeniaGothaer has pulled back from them. Continentale still sells a €600 pot without caps for €27.10 a month. If 60% of staff claim, which is my assumption, that brings in €542 for each of them. At 70% it is €465.
+- **I would not launch now.** At Continentale's price the capped pot brings in €256.80 per person a year, about a third of Alan's signed premiums per insured person. The page names four checks instead, starting with the tax answer.
 
 | Plan | Paid of €675.11 | Yearly premium |
 |---|---|---|
@@ -51,7 +51,7 @@ The first command copies the catalogue into the page after a change. The tests n
 - The three plans come from one insurer.
 - The pot grows after years without claims, and Choose Max adds €600 after a work accident with a hospital stay. Both are left out.
 - The dental fee table has no item for whitening. I count the agreed price as payable. An insurer may not.
-- Nobody at Alan, an insurer or a broker has reviewed it. I am not a tax adviser.
+- Nobody at Alan, an insurer or a broker has reviewed it. I am not a tax adviser, and which bills count as illness is my own reading.
 
 ## License
 

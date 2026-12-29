@@ -7,7 +7,7 @@ CAT = json.loads((ROOT / "data" / "catalogue.json").read_text(encoding="utf-8"))
 PRICE = {p["id"]: p["price_cents"] for p in CAT["plans"]}
 BILL = {b["id"]: b for b in CAT["bills"]}
 
-USE_USUAL, USE_SMALL = 0.54, 0.70   # Funk via Versicherungsbote, 11 Dec 2025
+USE_600, USE_SMALL = 0.60, 0.70   # own assumption for a €600 pot, small companies from Funk via Versicherungsbote, 11 Dec 2025
 INSURED_M = 2.72                      # PKV Rechenschaftsbericht 2026
 ALAN_ARR_M, ALAN_MEMBERS_M = 787, 1.059  # solvency report 2025
 ALAN_SIGNED_ARR_M = 880               # Q3 2026 letter
@@ -45,12 +45,13 @@ FACTS = {
     "price_max": f"€{PRICE['max'] / 100:.2f}",
     "year_max": f"€{yearly('max'):.2f}",
     "year_more": f"€{yearly('more'):.2f}",
-    "be_max_54": f"€{break_even('max', USE_USUAL):.0f}",
+    "be_max_60": f"€{break_even('max', USE_600):.0f}",
     "be_max_70": f"€{break_even('max', USE_SMALL):.0f}",
-    "be_more_54": f"€{break_even('more', USE_USUAL):.0f}",
+    "be_more_60": f"€{break_even('more', USE_600):.0f}",
     "be_more_70": f"€{break_even('more', USE_SMALL):.0f}",
     "course_rest": f"€{COURSE_REST_M:.0f}m",
     "course_fee": f"€{COURSE_REST_M * 0.08:.0f}m to €{COURSE_REST_M * 0.10:.0f}m",
+    "illness_fee": f"€{CAT['pot_cents'] / 100 * 0.08:.0f} to €{CAT['pot_cents'] / 100 * 0.10:.0f}",
     "lena_max": f"€{lena('max'):.0f}",
     "lena_more": f"€{lena('more'):.0f}",
     "osteo_billed": f"€{sum(l['amount'] for l in osteo) / 100:.0f}",
