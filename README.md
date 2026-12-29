@@ -9,14 +9,14 @@ I built it in December 2026 for an internship application to Alan. Research and 
 ## What it found
 
 - **Copied as it is, the account loses its tax advantage.** German tax law treats bills refunded by the employer as wages. A separate account for certified prevention would stay tax free, up to €600 a year.
-- **For everything else Alan would need an insurance product.** An insurance premium of up to €50 a month stays tax free.
+- **To keep other bills tax free, Alan would need an insurance product.** An insurance premium of up to €50 a month stays tax free.
 - **Pots without caps look risky.** BarmeniaGothaer has pulled back from them. Continentale still sells a €600 pot without caps for €27.10 a month. If 54% of staff claim, that brings in €602 for each of them. At 70% it is €465.
 - **I would not launch now.** At Continentale's price the capped pot brings in €256.80 per person a year, about a third of Alan's revenue per member. The page names three checks instead, each with a limit.
 
 | Plan | Paid of €675.11 | Yearly premium |
 |---|---|---|
 | Canadian account | €600.00 | none, claims plus a fee |
-| Prevention account (my own idea) | €36.00 | none, claims plus a fee |
+| Prevention account (not an Alan product) | €36.00 | none, claims plus a fee |
 | Choose Max | €593.16 | €325.20 |
 | Choose More | €454.16 | €256.80 |
 | Choose | €337.00 | €202.80 |

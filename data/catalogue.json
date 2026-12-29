@@ -48,7 +48,7 @@
     },
     {
       "id": "prevention", "name": "Prevention account", "price_cents": null, "price_label": "Claims plus a fee",
-      "line": "My own idea. Certified prevention courses only, no insurance needed.",
+      "line": "Not an Alan product. Certified prevention courses only, no insurance needed.",
       "rules": {
         "cleaning": {"pays": false, "why": "The tax rule covers certified prevention only.", "clause": "law_course"},
         "whitening": {"pays": false, "why": "The tax rule covers certified prevention only.", "clause": "law_course"},
